@@ -1,0 +1,28 @@
+---
+plugin: opsmill.infrahub.inventory
+api_endpoint: "http://localhost:8000"
+token: "{{ infrahub_token }}"
+
+strict: true
+
+nodes:
+  InfraDevice:
+    include:
+      - name
+      - primary_address.address
+      - platform.ansible_network_os
+      - site.parent.name
+      - site.name
+      - role
+      - tags
+
+compose:
+  hostname: name
+  platform: platform.ansible_network_os
+  ansible_host: primary_address.address | ansible.utils.ipaddr('address')
+
+keyed_groups:
+  - prefix: site
+    key: site.name | lower
+  - prefix: country
+    key: site.parent.name | lower

@@ -1,0 +1,5 @@
+collections:
+  - name: cisco.ios # For IOS switch config
+  - name: cisco.asa # (Optional) If targeting Cisco ASAs
+  - name: ansible.eda # For ansible-rulebook event handling
+  - name: opsmill.infrahub # For dynamic inventory via InfraHub
