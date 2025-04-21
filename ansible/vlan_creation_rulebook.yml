@@ -7,12 +7,13 @@
         port: 5001
         endpoint: /vlan_creation
         method: POST
+        token: "{{ webhook_token }}"
   rules:
     - name: Create VLAN based on webhook
       condition: event.payload.action == "create_vlan"
       action:
         run_playbook:
-          name: ansible/cisco_vlan_create.yml
+          name: cisco_vlan_create.yml
           extra_vars:
             vlan_id: "{{ event.payload.vlan_id }}"
             vlan_name: "{{ event.payload.vlan_name }}"

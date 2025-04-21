@@ -1,0 +1,28 @@
+---
+- name: Change Interface Status on Cisco IOS Device
+  hosts: site_iad1 # Define your device group in your inventory
+  gather_facts: no
+  connection: network_cli # Or your preferred connection plugin
+
+  vars:
+    ansible_network_os: "{{ platform }}"
+    ansible_user: "{{ cisco_ssh_user }}"
+    ansible_password: "{{ cisco_ssh_pass }}"
+
+  tasks:
+    # - name: Gather facts
+    #   setup:
+
+    # - name: Print host facts
+    #   debug:
+    #     var: ansible_facts
+    - name: Change interface {{ interface_name }} admin_up status to {{ admin_up | bool }}
+      cisco.ios.ios_interfaces:
+        config:
+          - name: "{{ interface_name }}"
+            enabled: "{{ admin_up | bool }}"
+      register: interface_output
+
+    - name: Display Interface Status Change Output
+      ansible.builtin.debug:
+        var: interface_output
