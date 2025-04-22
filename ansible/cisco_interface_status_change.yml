@@ -15,7 +15,7 @@
     # - name: Print host facts
     #   debug:
     #     var: ansible_facts
-    
+
     - name: Change interface {{ interface_name }} admin_up status to {{ admin_up | bool }}
       cisco.ios.ios_interfaces:
         config:

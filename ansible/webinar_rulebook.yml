@@ -33,7 +33,10 @@
           # This playbook will be run when the condition is met
           extra_vars:
             interface_name: "{{ event.payload.interface_name }}"
-            admin_status: "{{ event.payload.admin_up }}"
+            admin_up: "{{ event.payload.admin_up }}"
+            infrahub_token: "{{ infrahub_token }}"
+            cisco_ssh_user: "{{ cisco_ssh_user }}"
+            cisco_ssh_pass: "{{ cisco_ssh_pass }}"
             # These variables are passed to the playbook from the webhook payload
     - name: Create VLAN based on webhook
       condition: event.payload.action == "create_vlan"
