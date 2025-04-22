@@ -8,21 +8,14 @@
     ansible_network_os: "{{ platform }}"
     ansible_user: "{{ cisco_ssh_user }}"
     ansible_password: "{{ cisco_ssh_pass }}"
-    ansible_ssh_common_args: '-o HostKeyAlgorithms=ssh-rsa -o KexAlgorithms=+diffie-hellman-group14-sha1'
 
   tasks:
     # - name: Gather facts
     #   setup:
-
     # - name: Print host facts
     #   debug:
     #     var: ansible_facts
-    - name: Test Connectivity
-      ansible.builtin.wait_for:
-        host: "{{ infrahub_host }}"
-        port: "{{ infrahub_port }}"
-        timeout: 1
-    - debug: msg=ok
+    
     - name: Change interface {{ interface_name }} admin_up status to {{ admin_up | bool }}
       cisco.ios.ios_interfaces:
         config:
