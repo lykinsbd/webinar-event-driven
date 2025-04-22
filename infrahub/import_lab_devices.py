@@ -1,0 +1,95 @@
+"""This script imports lab devices into Infrahub using the Infrahub SDK."""
+
+from infrahub_sdk import Config, InfrahubClientSync
+from infrahub_sdk.node import InfrahubNodeSync
+
+
+def main() -> None:
+    """Main function to import lab devices into Infrahub."""
+    # Initialize the Infrahub client
+    client = InfrahubClientSync(
+        address="http://172.20.10.50:8000",
+        config=Config(api_token="183879c6-defd-be33-38f7-c51ac4a614f7"),
+    )
+
+    # Create the Site
+    us_of_a = client.get(kind="LocationCountry", hfid="United States of America")
+    site = {
+        "display_label": "iad1",
+        "city": "Washington D.C.",
+        "name": "iad1",
+        "parent": us_of_a,
+        "contact": "Brett Lykins",
+    }
+    iad1: InfrahubNodeSync = client.create(kind="LocationSite", data=site)
+    iad1.save(allow_upsert=True)
+
+    # Create the Org/ASN
+    org = {"name": "Brett-Mega-Aweseom-Corp"}
+    brett_org: InfrahubNodeSync = client.create(kind="OrganizationProvider", data=org)
+    brett_org.save(allow_upsert=True)
+
+    asn = {
+        "asn": {"value": 64545},
+        "name": {"value": "AS64545"},
+        "description": {"value": "AS64545 for CE Devices"},
+        "organization": brett_org,
+    }
+    iad1_asn: InfrahubNodeSync = client.create(kind="InfraAutonomousSystem", data=asn)
+    iad1_asn.save(allow_upsert=True)
+
+    # Create the IPs
+    ip_addresses = [{"address": "10.10.10.101/32"}, {"address": "10.10.10.102/32"}]
+    for ip in ip_addresses:
+        new_ip = client.create(kind="IpamIPAddress", data=ip)
+        new_ip.save(allow_upsert=True)
+
+    # Create the tags
+    tags = ["ansible_webinar"]
+    for tag in tags:
+        new_tag = client.create(kind="BuiltinTag", data={"name": tag})
+        new_tag.save(allow_upsert=True)
+    our_tags = client.filters(kind="BuiltinTag", name__values=tags)
+
+    # Define the lab devices to be imported
+    lab_devices = [
+        {
+            "name": "iad1-ce1",
+            "description": "Washington - Customer Edge 1",
+            "type": "IOSv",
+            "role": "cpe",
+            "status": "active",
+            "primary_address": client.get(
+                kind="IpamIPAddress", address__value="10.10.10.101/32"
+            ),
+            "tags": our_tags,
+            "asn": iad1_asn,
+            "platform": client.get(kind="InfraPlatform", hfid="Cisco IOS"),
+            "site": iad1,
+        },
+        {
+            "name": "iad1-ce2",
+            "description": "Washington - Customer Edge 2",
+            "type": "IOSv",
+            "role": "cpe",
+            "status": "active",
+            "primary_address": client.get(
+                kind="IpamIPAddress", address__value="10.10.10.102/32"
+            ),
+            "tags": our_tags,
+            "asn": iad1_asn,
+            "platform": client.get(kind="InfraPlatform", hfid="Cisco IOS"),
+            "site": iad1,
+        },
+    ]
+
+    # Import each lab device into Infrahub
+    for device in lab_devices:
+        new_device: InfrahubNodeSync = client.create(kind="InfraDevice", data=device)
+        new_device.save(allow_upsert=True)
+
+    print("Lab devices imported successfully.")
+
+
+if __name__ == "__main__":
+    main()

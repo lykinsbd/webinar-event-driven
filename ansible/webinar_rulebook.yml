@@ -7,25 +7,39 @@
         # This is the IP address where the webhook will listen for incoming requests
         # 0.0.0.0 means it will listen on all interfaces
         # Ensure this is set to the correct IP address or hostname if needed
+
         port: 5001
         # This is the port where the webhook will listen for incoming requests
         # Ensure this port is open and accessible from the source sending the webhook
-        endpoint: /if_up_down
-        # This endpoint will listen for webhooks sent to /if_up_down
+
+        endpoint: /webhooks
+        # This endpoint will listen for webhooks sent to /webhooks
+        # You can change this to any path you prefer, but ensure it matches the sender's configuration
+
         method: POST
         # The method to accept webhooks, typically POST
+
         token: "{{ webhook_token }}"
         # Token for authentication, ensure this matches the token used in the webhook sender
         # This token should be kept secret and secure
+
   rules:
     - name: Change Interface Admin Status based on webhook
-      condition: event.payload.action == "status_change"
-      # This condition checks if the action in the webhook payload is "status_change"
+      condition: event.payload.action == "admin_status_change"
+      # This condition checks if the action in the webhook payload is "admin_status_change"
       action:
         run_playbook:
           name: cisco_interface_status_change.yml
           # This playbook will be run when the condition is met
           extra_vars:
             interface_name: "{{ event.payload.interface_name }}"
-            admin_status: "{{ event.payload.admin_status }}"
+            admin_status: "{{ event.payload.admin_up }}"
             # These variables are passed to the playbook from the webhook payload
+    - name: Create VLAN based on webhook
+      condition: event.payload.action == "create_vlan"
+      action:
+        run_playbook:
+          name: cisco_vlan_create.yml
+          extra_vars:
+            vlan_id: "{{ event.payload.vlan_id }}"
+            vlan_name: "{{ event.payload.vlan_name }}"

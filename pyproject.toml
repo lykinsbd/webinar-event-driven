@@ -5,3 +5,20 @@ description = "Add your description here"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = []
+
+[tool.poetry]
+name = "webiniar-event-driven"
+version = "0.1.0"
+description = ""
+authors = ["Brett Lykins <brett@opsmill.com>"]
+readme = "README.md"
+
+[tool.poetry.dependencies]
+python = "^3.12,<3.14"
+infrahub-sdk = "^1.11.0"
+ipython = "^9.1.0"
+
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
