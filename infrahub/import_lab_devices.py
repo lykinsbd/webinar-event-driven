@@ -23,11 +23,13 @@ def main() -> None:
     }
     iad1: InfrahubNodeSync = client.create(kind="LocationSite", data=site)
     iad1.save(allow_upsert=True)
+    print("Created IAD1 site successfully.")
 
     # Create the Org/ASN
     org = {"name": "Brett-Mega-Aweseom-Corp"}
     brett_org: InfrahubNodeSync = client.create(kind="OrganizationProvider", data=org)
     brett_org.save(allow_upsert=True)
+    print("Created Org successfully.")
 
     asn = {
         "asn": {"value": 64545},
@@ -37,12 +39,14 @@ def main() -> None:
     }
     iad1_asn: InfrahubNodeSync = client.create(kind="InfraAutonomousSystem", data=asn)
     iad1_asn.save(allow_upsert=True)
+    print("Created ASN successfully.")
 
     # Create the IPs
     ip_addresses = [{"address": "10.10.10.101/32"}, {"address": "10.10.10.102/32"}]
     for ip in ip_addresses:
         new_ip = client.create(kind="IpamIPAddress", data=ip)
         new_ip.save(allow_upsert=True)
+    print("Created IP addresses successfully.")
 
     # Create the tags
     tags = ["ansible_webinar"]
@@ -50,6 +54,7 @@ def main() -> None:
         new_tag = client.create(kind="BuiltinTag", data={"name": tag})
         new_tag.save(allow_upsert=True)
     our_tags = client.filters(kind="BuiltinTag", name__values=tags)
+    print("Created tags successfully.")
 
     # Define the lab devices to be imported
     lab_devices = [
