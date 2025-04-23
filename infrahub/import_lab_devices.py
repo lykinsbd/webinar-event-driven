@@ -92,8 +92,40 @@ def main() -> None:
     for device in lab_devices:
         new_device: InfrahubNodeSync = client.create(kind="InfraDevice", data=device)
         new_device.save(allow_upsert=True)
+    print("Lab devices created successfully.")
 
-    print("Lab devices imported successfully.")
+    interfaces = [
+        {
+            "name": "GigabitEthernet0/1",
+            "description": "GigabitEthernet0/1",
+            "device": client.get(kind="InfraDevice", hfid="iad1-ce1"),
+            "enabled": True,
+            "speed": 1000,
+            "status": "active",
+            "ip_addresses": [
+                client.get(kind="IpamIPAddress", address__value="10.10.10.101/32")
+            ],
+        },
+        {
+            "name": "GigabitEthernet0/1",
+            "description": "GigabitEthernet0/1",
+            "device": client.get(kind="InfraDevice", hfid="iad1-ce2"),
+            "enabled": True,
+            "speed": 1000,
+            "status": "active",
+            "ip_addresses": [
+                client.get(kind="IpamIPAddress", address__value="10.10.10.102/32")
+            ],
+        },
+    ]
+    for interface in interfaces:
+        new_interface: InfrahubNodeSync = client.create(
+            kind="InfraInterfaceL3", data=interface
+        )
+        new_interface.save(allow_upsert=True)
+    print("Lab device interfaces created successfully.")
+
+    print("Lab devices fully imported successfully.")
 
 
 if __name__ == "__main__":

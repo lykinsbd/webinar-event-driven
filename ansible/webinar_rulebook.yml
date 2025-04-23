@@ -46,3 +46,6 @@
           extra_vars:
             vlan_id: "{{ event.payload.vlan_id }}"
             vlan_name: "{{ event.payload.vlan_name }}"
+            infrahub_token: "{{ infrahub_token }}"
+            cisco_ssh_user: "{{ cisco_ssh_user }}"
+            cisco_ssh_pass: "{{ cisco_ssh_pass }}"
