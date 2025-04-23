@@ -1,6 +1,6 @@
 ---
 plugin: opsmill.infrahub.inventory
-api_endpoint: "{{'http://' + infrahub_host + ':' + infrahub_port }}"
+api_endpoint: "http://{{ infrahub_host}}:{{ infrahub_port }}"
 token: "{{ infrahub_token }}"
 
 strict: true
