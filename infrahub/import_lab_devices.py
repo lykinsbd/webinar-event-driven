@@ -28,7 +28,7 @@ def main() -> None:
     print("Created IAD1 site successfully.")
 
     # Create the Org/ASN
-    org = {"name": "Brett-Mega-Aweseom-Corp"}
+    org = {"name": "Brett-Mega-Awesome-Corp"}
     brett_org: InfrahubNodeSync = client.create(kind="OrganizationProvider", data=org)
     brett_org.save(allow_upsert=True)
     print("Created Org successfully.")
@@ -36,7 +36,7 @@ def main() -> None:
     asn = {
         "asn": {"value": 64545},
         "name": {"value": "AS64545"},
-        "description": {"value": "AS64545 for CE Devices"},
+        "description": {"value": "AS64545 for Brett-Mega-Awesome-Corp CE Devices"},
         "organization": brett_org,
     }
     iad1_asn: InfrahubNodeSync = client.create(kind="InfraAutonomousSystem", data=asn)
@@ -51,7 +51,7 @@ def main() -> None:
     print("Created IP addresses successfully.")
 
     # Create the tags
-    tags = ["ansible_webinar"]
+    tags = ["webinar_event_driven", "brett_lab_devices"]
     for tag in tags:
         new_tag = client.create(kind="BuiltinTag", data={"name": tag})
         new_tag.save(allow_upsert=True)
