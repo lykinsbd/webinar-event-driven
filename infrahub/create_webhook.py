@@ -16,18 +16,18 @@ def main() -> None:
 
     webhook_data = {
         "name": "Cisco Interface Status Change",
-        "description": "Webhook to import lab devices into Infrahub",
+        "description": "Webhook for Cisco Interface Status Change",
         "url": "http://172.20.10.50:5001/webhooks",
-        "event": "all",
+        "event": "infrahub.node.updated",
         "node_kind": "InfraInterfaceL3",
         "validate_certificates": False,
-        "shared_key": "ansible-testing",
+        "shared_key": "supersecretkey",
         "branch_scope": "default_branch",
     }
     new_webhook: InfrahubNodeSync = client.create(
         kind="CoreStandardWebhook", data=webhook_data
     )
-    new_webhook.save(allow_upsert=False)
+    new_webhook.save(allow_upsert=True)
     print("Webhook created successfully.")
 
 

@@ -12,16 +12,23 @@
         # This is the port where the webhook will listen for incoming requests
         # Ensure this port is open and accessible from the source sending the webhook
 
-        endpoint: /webhooks
+        endpoint: "/webhooks"
         # This endpoint will listen for webhooks sent to /webhooks
         # You can change this to any path you prefer, but ensure it matches the sender's configuration
 
-        method: POST
-        # The method to accept webhooks, typically POST
+        hmac_header: "webhook-signature"
+        # Default is x-hub-signature-256, using webhook-signature for Infrahub compatibility
 
-        token: "{{ webhook_token }}"
+        hmac_format: "base64"
+        # Default is HEX, using base64 for Infrahub compatibility
+
+        hmac_secret: "{{ webhook_shared_secret }}"
+        # This is the secret used to verify the webhook signature
+        # Ensure this matches the secret used in the webhook sender
+
+        # Uncomment the following line to enable token-based authentication
+        # token: "{{ webhook_token }}"
         # Token for authentication, ensure this matches the token used in the webhook sender
-        # This token should be kept secret and secure
 
   rules:
     - name: Change Interface Admin Status based on webhook
